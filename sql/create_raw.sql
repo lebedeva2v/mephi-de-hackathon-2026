@@ -24,3 +24,9 @@ year text,
 month text,
 days text);
 
+CREATE TABLE IF NOT EXISTS raw.news(
+news_id text,
+category text,
+title text,
+publication_datetime text,
+source_url text);

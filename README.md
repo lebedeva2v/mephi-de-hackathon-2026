@@ -85,15 +85,16 @@ Copy-Item .env.example .env
 | [Исходный датасет](https://drive.google.com/file/d/1QKGV136Ukwb_ar7CZxSloWmPj_Tsc-6k/view) | CSV | 3605 |
 | [Погода Москвы за январь 2025](https://open-meteo.com/en/docs/historical-weather-api) | JSON | 744 |
 | [Производственный календарь на 2025 год](https://xmlcalendar.ru/data/ru/2025/calendar.json) | JSON | 12 |
+| [Архив новостей МСК1.ру за январь 2025](https://msk1.ru/text/2025/01/) | JSON (парсинг HTML) | 1114 |
 
-Исходные файлы хранятся в `data/raw`.
+Исходные файлы хранятся в `data/raw`. Файл `news.json` не включен в репозиторий.
 
 ### Получение внешних данных
 
 ```powershell
 python scripts/get_external_data.py
 ```
-Исходные файлы уже находятся в репозитории. Скрипт используется для повторного получения внешних данных.
+Скрипт необходимо выполнить перед первой загрузкой данных в БД.
 
 ### Загрузка данных в PostgreSQL
 

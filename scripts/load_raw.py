@@ -83,10 +83,33 @@ def main():
                         month['month'],
                         month['days']))
 
+        conn.execute('TRUNCATE TABLE raw.news;')
+        file_path = project_dir / 'data' / 'raw' / 'news.json'
+        with file_path.open('r', encoding='utf-8') as file:
+            news = json.load(file)
+        with conn.cursor() as cur:
+            with cur.copy('''
+                COPY raw.news(
+                news_id,
+                category,
+                title,
+                publication_datetime,
+                source_url)
+                FROM STDIN
+                ''') as copy:
+                for row in news:
+                    copy.write_row((
+                        row['news_id'],
+                        row['category'],
+                        row['title'],
+                        row['publication_datetime'],
+                        row['source_url']))
+
     print('RAW-таблицы созданы')
     print('Сетевые KPI загружены')
     print('Погодные данные загружены')
     print('Производственный календарь загружен')
+    print('Новостные данные загружены')
 
 if __name__ == '__main__':
     main()
