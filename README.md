@@ -1,5 +1,12 @@
 # mephi-de-hackathon-2026
 
+## Клонирование репозитория
+
+```powershell
+git clone https://github.com/lebedeva2v/mephi-de-hackathon-2026.git
+cd mephi-de-hackathon-2026
+```
+
 ## Настройка окружения
 
 При разработке используется Python 3.14.4.
@@ -35,3 +42,64 @@ python -m pip install -r requirements.txt
 ```powershell
 python -m pip check
 ```
+## Настройка БД
+
+Используется PostgreSQL 16. Каждый участник работает со своей локальной БД.
+
+### Вариант 1. PostgreSQL через Docker
+
+При запущенном Docker и свободном порте 5432 выполнить:
+
+```powershell
+docker run --name telecom-postgres -e POSTGRES_USER=telecom -e POSTGRES_PASSWORD=telecom -e POSTGRES_DB=telecom -p 127.0.0.1:5432:5432 -v telecom-postgres-data:/var/lib/postgresql/data -d postgres:16
+```
+
+Команда выполняется однократно.
+
+Для повторного запуска существующего контейнера:
+
+```powershell
+docker start telecom-postgres
+```
+
+### Вариант 2. PostgreSQL без Docker
+
+В установленном PostgreSQL создать базу `telecom` и пользователя с правами на создание схем и таблиц, используя параметры из `.env.example`.
+
+### Настройка подключения
+
+Создать файл `.env` на основе `.env.example` (если он еще не создан):
+
+```powershell
+Copy-Item .env.example .env
+```
+При необходимости изменить параметры подключения в `.env`.
+
+
+## 1. Получение и загрузка данных
+
+### Источники данных
+
+| Источник | Формат | Записей в RAW |
+|---|---|---:|
+| [Исходный датасет](https://drive.google.com/file/d/1QKGV136Ukwb_ar7CZxSloWmPj_Tsc-6k/view) | CSV | 3605 |
+| [Погода Москвы за январь 2025](https://open-meteo.com/en/docs/historical-weather-api) | JSON | 744 |
+| [Производственный календарь на 2025 год](https://xmlcalendar.ru/data/ru/2025/calendar.json) | JSON | 12 |
+
+Исходные файлы хранятся в `data/raw`.
+
+### Получение внешних данных
+
+```powershell
+python scripts/get_external_data.py
+```
+Исходные файлы уже находятся в репозитории. Скрипт используется для повторного получения внешних данных.
+
+### Загрузка данных в PostgreSQL
+
+```powershell
+python scripts/load_raw.py
+```
+
+В RAW-слое все поля имеют тип `text`, ограничения не устанавливаются, чтобы сохранить потенциально некорректные записи для последующей проверки качества.
+
