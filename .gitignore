@@ -224,3 +224,7 @@ __marimo__/
 
 # News data
 data/raw/news.json
+
+# Extracted local package and pipeline logs
+/repository/
+/logs/
