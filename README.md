@@ -193,3 +193,9 @@ python scripts/run_pipeline.py --mode raw --refresh-sources
 Запуски на одной БД выполняются последовательно.
 
 Логи записываются в `logs/<run_id>.log`. Каталог логов и `.env` не включаются в Git.
+
+
+## Документация
+
+- [Архитектура обработки данных](docs/architecture.md)
+- [Договорённости между модулями](docs/data_contract.md)
