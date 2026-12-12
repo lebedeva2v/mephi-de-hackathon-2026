@@ -87,3 +87,22 @@ run(conn, run_id, date_from, date_to, dq_results)
 
 При обработке исходного снимка все 5 проверок пройдены.
 Значения витрин дополнительно сверены с расчетом в pandas по исходным файлам.
+
+## 5. Примеры запросов
+
+Примеры запросов к витринам собраны в `sql/mart_queries.sql`.
+
+| № | Запрос | Витрина |
+|---|---|---|
+| 1 | KPI по каждой вышке за период | mart.tower_hour_kpi |
+| 2 | Нагрузка и задержка по часам суток | mart.tower_hour_kpi |
+| 3 | Сравнение KPI сети в рабочие и выходные дни | mart.city_day_factors |
+| 4 | KPI при разной погоде из датасета | mart.tower_hour_kpi |
+| 5 | Самые снежные дни и KPI сети в эти дни | mart.city_day_factors |
+
+Запуск в контейнере:
+
+```powershell
+docker cp sql/mart_queries.sql telecom-postgres:/tmp/mart_queries.sql
+docker exec -it telecom-postgres psql -U telecom -d telecom -f /tmp/mart_queries.sql
+```
