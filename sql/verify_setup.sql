@@ -2,6 +2,7 @@ WITH expected(schema_name, table_name) AS (
     VALUES ('raw', 'network_kpi'), ('raw', 'weather'), ('raw', 'calendar'), ('raw', 'news'),
            ('clean', 'towers'), ('clean', 'network_kpi'), ('clean', 'weather_hourly'),
            ('clean', 'calendar_daily'), ('clean', 'news'), ('quarantine', 'rejected_records'),
+           ('mart', 'tower_hour_kpi'), ('mart', 'city_day_factors'),
            ('public', 'pipeline_runs'), ('public', 'dq_check_results')
 )
 SELECT e.schema_name, e.table_name, t.table_name IS NOT NULL AS is_present
@@ -20,6 +21,10 @@ SELECT 'network_kpi' AS source_name, count(*) AS rows_count FROM raw.network_kpi
 UNION ALL SELECT 'weather', count(*) FROM raw.weather
 UNION ALL SELECT 'calendar', count(*) FROM raw.calendar
 UNION ALL SELECT 'news', count(*) FROM raw.news;
+
+-- Витрины после --mode full: 3605 / 31
+SELECT 'tower_hour_kpi' AS mart_name, count(*) AS rows_count FROM mart.tower_hour_kpi
+UNION ALL SELECT 'city_day_factors', count(*) FROM mart.city_day_factors;
 
 -- Режим хранится в manifest. success при mode=raw означает успех только загрузки RAW.
 SELECT run_id, input_manifest ->> 'mode' AS mode, started_at, finished_at,
