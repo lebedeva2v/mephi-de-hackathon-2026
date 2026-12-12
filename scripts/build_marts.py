@@ -61,9 +61,9 @@ WITH network_day AS (
         count(DISTINCT k.measured_at) AS hours_count,
         avg(k.users_connected) AS avg_users_connected,
         max(k.users_connected) AS max_users_connected,
-        avg(k.download_speed) AS avg_download_speed,
-        avg(k.upload_speed) AS avg_upload_speed,
-        avg(k.latency) AS avg_latency,
+        avg(k.download_speed::numeric) AS avg_download_speed,
+        avg(k.upload_speed::numeric) AS avg_upload_speed,
+        avg(k.latency::numeric) AS avg_latency,
         avg(k.congestion) AS congestion_share
     FROM clean.network_kpi k
     JOIN clean.towers t ON t.tower_id = k.tower_id
@@ -74,11 +74,11 @@ WITH network_day AS (
 weather_day AS (
     SELECT
         observed_at::date AS report_date,
-        avg(temperature_2m) AS avg_temperature,
+        avg(temperature_2m::numeric) AS avg_temperature,
         min(temperature_2m) AS min_temperature,
         max(temperature_2m) AS max_temperature,
-        sum(precipitation) AS total_precipitation,
-        sum(snowfall) AS total_snowfall,
+        sum(precipitation::numeric) AS total_precipitation,
+        sum(snowfall::numeric) AS total_snowfall,
         max(wind_speed_10m) AS max_wind_speed
     FROM clean.weather_hourly
     GROUP BY observed_at::date
