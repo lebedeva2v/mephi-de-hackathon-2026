@@ -17,7 +17,7 @@
 ## Материалы
 
 - [Презентация проекта (PDF)](docs/presentation.pdf)
-- Видеовыступление: [ссылка будет добавлена]()
+- [Видеовыступление команды (MP4)](https://github.com/lebedeva2v/mephi-de-hackathon-2026/releases/download/v1.0/Telecom_Data_Demo.mp4)
 
 ## Клонирование репозитория
 
